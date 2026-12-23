@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abirutolândia</title>
+  <meta name="description" content="Mapa de tudo o que está no ar em abiru.to e arredores: os apps que as pessoas abrem e os serviços, dados e terceiros que os sustentam.">
+  <meta property="og:title" content="Abirutolândia">
+  <meta property="og:description" content="Mapa de tudo o que está no ar em abiru.to e arredores: os apps e o que os sustenta.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abiru.to/landia/">
+  <meta property="og:image" content="https://abiru.to/landia/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3f4ee'/%3E%3Cpath d='M7 9C18 9 13 23 22 23' fill='none' stroke='%23b0127c' stroke-width='3'/%3E%3Ccircle cx='7' cy='9' r='4.5' fill='%231a211d'/%3E%3Crect x='20' y='18' width='9' height='10' fill='%23f3f4ee' stroke='%231d6aa5' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="head">
+    <div class="title">
+      <p class="where">abiru.to/landia</p>
+      <h1>Abirutolândia</h1>
+      <p class="lede" data-i18n="lede">Tudo o que está no ar em abiru.to e arredores. À esquerda, os apps que as pessoas abrem; para a direita, o que atende por eles, o que roda, onde os dados ficam e de quem dependem lá fora.</p>
+    </div>
+    <div class="block">
+      <button id="lang" type="button">EN</button>
+      <p id="surveyed"></p>
+      <p id="counts"></p>
+    </div>
+  </header>
+
+  <section class="legend" aria-labelledby="legend-h">
+    <h2 id="legend-h" data-i18n="legend">Convenções</h2>
+    <ul class="marks">
+      <li><svg viewBox="0 0 30 14" aria-hidden="true"><g class="node app"><circle class="dot" cx="15" cy="7" r="4.2"/></g></svg><span data-i18n="lgApp">app ou site</span></li>
+      <li><svg viewBox="0 0 30 14" aria-hidden="true"><g class="node prov-gcp"><rect class="box" x="1" y="1" width="28" height="12" rx="2.5"/><rect class="stripe" x="1" y="1" width="4.5" height="12" rx="1"/></g></svg><span data-i18n="lgBox">serviço ou depósito de dados</span></li>
+      <li><svg viewBox="0 0 30 14" aria-hidden="true"><g class="node world"><circle class="ring" cx="15" cy="7" r="4.2"/></g></svg><span data-i18n="lgWorld">serviço de terceiros</span></li>
+      <li><svg viewBox="0 0 30 14" aria-hidden="true"><g class="node paused prov-gcp"><rect class="box" x="1" y="1" width="28" height="12" rx="2.5"/><rect class="stripe" x="1" y="1" width="4.5" height="12" rx="1"/></g></svg><span data-i18n="lgPaused">pausado ou só por encomenda</span></li>
+      <li><svg viewBox="0 0 30 14" aria-hidden="true"><path class="seg spine" d="M1 7H29" stroke-width="1.3"/></svg><span data-i18n="lgRun">usado a cada visita</span></li>
+      <li><svg viewBox="0 0 30 14" aria-hidden="true"><path class="seg spine build" d="M1 7H29" stroke-width="1.3"/></svg><span data-i18n="lgBuild">usado de vez em quando (geração de dados, tarefa agendada)</span></li>
+      <li><svg viewBox="0 0 30 14" aria-hidden="true"><path class="seg spine" d="M1 7H29" stroke-width="3.6"/></svg><span data-i18n="lgTrunk">várias ligações para o mesmo destino</span></li>
+    </ul>
+    <div class="where-runs">
+      <span data-i18n="lgWhere">onde roda</span>
+      <ul id="legend-prov"></ul>
+    </div>
+  </section>
+
+  <main>
+    <figure class="map">
+      <p class="hint"><span data-i18n="hint">Passe o mouse ou toque em qualquer item para ver o que o sustenta e quem depende dele.</span> <span class="scroll-hint" data-i18n="scrollHint">Arraste o mapa para os lados.</span></p>
+      <div class="map-scroll">
+        <svg id="map" role="group"></svg>
+      </div>
+      <p id="map-error" hidden></p>
+      <figcaption data-i18n="caption">Uma linha liga cada coisa àquilo de que ela precisa para funcionar. Quem está mais à direita sustenta quem está à esquerda.</figcaption>
+    </figure>
+
+    <section class="list" aria-labelledby="list-h">
+      <h2 id="list-h" data-i18n="listTitle">Os apps, um por um</h2>
+      <p class="list-lede" data-i18n="listLede">A mesma informação em texto: cada app e tudo o que entra em cena quando alguém o usa.</p>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <aside id="dock" hidden aria-live="polite">
+    <div class="dock-main">
+      <p class="dock-kind"></p>
+      <h2></h2>
+      <p class="dock-desc"></p>
+      <p class="dock-links"></p>
+    </div>
+    <div class="dock-needs"></div>
+    <div class="dock-needed"></div>
+    <button class="dock-close" type="button">&times;</button>
+  </aside>
+
+  <footer>
+    <p><a href="landscape.json" data-i18n="dataFile">dados do mapa</a> · <a href="https://github.com/danlessa/abirutolandia" data-i18n="source">código desta página</a></p>
+  </footer>
+
+  <noscript><p class="noscript">Este mapa é desenhado com JavaScript. Os dados estão em <a href="landscape.json">landscape.json</a>.</p></noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>
